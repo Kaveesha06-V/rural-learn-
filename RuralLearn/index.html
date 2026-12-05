@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RuralLearn - Learn • Play • Grow</title>
+  <meta name="description" content="Offline-first interactive educational quiz platform for Mathematics, Science, English, Computer Science, and General Knowledge.">
+  <meta name="theme-color" content="#0F1B2B">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="app-container">
+    
+    <!-- Top Navigation Bar -->
+    <header class="app-navbar" id="app-navbar">
+      <div class="brand-logo" id="nav-brand-logo" title="Back to Home">
+        <div class="logo-badge">🎓</div>
+        <div>
+          <div class="brand-name">RuralLearn</div>
+          <div class="brand-tagline">Learn • Play • Grow</div>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <div class="nav-stat-chip streak" id="nav-streak-chip" title="Daily Streak">
+          <span>🔥</span>
+          <span id="nav-streak-val">0</span>
+        </div>
+        <div class="nav-stat-chip xp" id="nav-xp-chip" title="Total XP">
+          <span>⚡</span>
+          <span id="nav-xp-val">0</span>
+        </div>
+
+        <button class="nav-stat-chip" id="nav-auth-btn" style="cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-glass);" title="Sign In or Switch Student Account">
+          <span id="nav-auth-icon">👤</span>
+          <span id="nav-auth-label">Sign In</span>
+        </button>
+
+        <button class="icon-btn" id="sound-toggle-btn" title="Toggle Sound Effects">🔊</button>
+        <button class="icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light/Solar Theme">🌙</button>
+        
+        <button class="profile-avatar-btn" id="profile-btn" title="Student Profile & Settings">
+          <span id="nav-avatar-icon">🎓</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Screens Container -->
+    <main id="main-content">
+
+      <!-- 1. SPLASH SCREEN -->
+      <section class="screen-view active" id="screen-splash">
+        <div class="splash-container">
+          <div class="splash-logo-orb">🎓</div>
+          <div>
+            <h1 class="splash-title">RuralLearn</h1>
+            <p class="splash-tagline">Offline-First Interactive Learning & Quiz Platform for Students Everywhere</p>
+          </div>
+
+          <div class="splash-badge-row">
+            <div class="splash-pill"><span>⚡</span> 175 Curated Questions</div>
+            <div class="splash-pill"><span>🏆</span> 14 Achievement Badges</div>
+            <div class="splash-pill"><span>🗣️</span> Voice Read-Aloud</div>
+            <div class="splash-pill"><span>📶</span> 100% Offline Ready</div>
+          </div>
+
+          <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+            <button class="btn btn-primary btn-lg" id="splash-start-btn">
+              <span>Start Learning Now</span>
+              <span>🚀</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. HOME DASHBOARD -->
+      <section class="screen-view" id="screen-home">
+        <div class="dashboard-hero">
+          <div class="greeting-banner">
+            <div class="greeting-info">
+              <h2>Welcome back, <span id="home-student-name">Student</span>!</h2>
+              <p id="home-student-rank">🌱 Novice Learner</p>
+            </div>
+
+            <div class="level-progress-box">
+              <div class="level-header">
+                <span id="home-level-title">Level 1: Novice</span>
+                <span id="home-level-xp-text">0 / 100 XP</span>
+              </div>
+              <div class="level-bar-bg">
+                <div class="level-bar-fill" id="home-level-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Metrics Grid -->
+          <div class="metrics-row">
+            <div class="metric-card">
+              <div class="metric-icon-box" style="color: var(--accent-xp);">⚡</div>
+              <div class="metric-content">
+                <div class="val" id="metric-xp">0</div>
+                <div class="lbl">Total XP</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="color: var(--accent-streak);">🔥</div>
+              <div class="metric-content">
+                <div class="val" id="metric-streak">0 Days</div>
+                <div class="lbl">Daily Streak</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="color: var(--secondary);">🎯</div>
+              <div class="metric-content">
+                <div class="val" id="metric-quizzes">0</div>
+                <div class="lbl">Quizzes Done</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="color: var(--accent-gold);">🏆</div>
+              <div class="metric-content">
+                <div class="val" id="metric-badges">0 / 14</div>
+                <div class="lbl">Badges Won</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subject Selection Area -->
+        <div class="section-title-row">
+          <div>
+            <h2>Choose a Subject</h2>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">Select any curriculum topic to start a quiz or practice with flashcards</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-secondary btn-sm" id="home-view-progress-btn">
+              <span>📊 View Progress</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="subjects-grid" id="subjects-container">
+          <!-- Dynamically populated subject cards -->
+        </div>
+      </section>
+
+      <!-- 3. SUBJECT HUB SCREEN -->
+      <section class="screen-view" id="screen-subject">
+        <div style="margin-bottom: 1rem;">
+          <button class="btn btn-secondary btn-sm" id="subject-back-btn">
+            <span>← Back to Dashboard</span>
+          </button>
+        </div>
+
+        <div class="subject-hero" id="subject-hero-banner">
+          <div class="subject-hero-text">
+            <div class="subject-hero-emoji" id="subject-hub-emoji">🔢</div>
+            <div>
+              <h1 id="subject-hub-title">Mathematics</h1>
+              <p id="subject-hub-desc">Numbers, algebra, geometry & more</p>
+            </div>
+          </div>
+          <div style="text-align: right; background: rgba(0,0,0,0.25); padding: 0.8rem 1.25rem; border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,0.15);">
+            <div style="font-size: 0.85rem; opacity: 0.85;">Best Score</div>
+            <div style="font-size: 1.8rem; font-weight: 800;" id="subject-hub-best">0%</div>
+            <div style="font-size: 0.8rem; opacity: 0.75;" id="subject-hub-attempts">0 Attempts</div>
+          </div>
+        </div>
+
+        <!-- 100 Levels Progression Map (100 Distinct Non-Repeating Levels x 25 Questions) -->
+        <div class="hub-card" style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <div>
+              <h3>Curriculum Journey (100 Levels • 2,500 Questions)</h3>
+              <p style="color: var(--text-secondary); font-size: 0.88rem;">Each level contains 25 distinct, difficulty-calibrated questions. Zero questions repeat across the entire curriculum!</p>
+            </div>
+            <span class="subject-badge-pill" id="subject-journey-badge" style="background: rgba(46, 204, 113, 0.15); color: var(--correct); border-color: var(--correct-border);">
+              ⭐ 100 Levels Available
+            </span>
+          </div>
+
+          <!-- Hero Quick Action Bar -->
+          <div class="level-quick-hero-bar" id="level-quick-hero-bar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div style="font-size: 2.2rem;" id="hero-unlocked-badge">🌱</div>
+              <div>
+                <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 700;">Current Highest Unlocked</div>
+                <div style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary);" id="hero-unlocked-level-title">Level 1: Beginner Foundations</div>
+                <div style="font-size: 0.85rem; color: var(--accent-gold); font-weight: 700; margin-top: 0.2rem;" id="hero-stars-summary">⭐ 0 / 300 Total Stars Earned</div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-lg" id="hero-play-next-level-btn" style="box-shadow: 0 4px 20px rgba(0, 184, 148, 0.4); background: linear-gradient(135deg, var(--secondary), var(--primary));">
+              <span id="hero-play-next-level-btn-text">Play Level 1 (25 Qs)</span>
+              <span>➔</span>
+            </button>
+          </div>
+
+          <!-- Tier Tabs Filter -->
+          <div class="tier-selector-bar" id="tier-selector-bar">
+            <button class="tier-tab-btn active" data-tier="1">Tier 1: Lvl 1–20 (🌱 Foundations)</button>
+            <button class="tier-tab-btn" data-tier="2">Tier 2: Lvl 21–40 (🌿 Core)</button>
+            <button class="tier-tab-btn" data-tier="3">Tier 3: Lvl 41–60 (🧭 Intermediate)</button>
+            <button class="tier-tab-btn" data-tier="4">Tier 4: Lvl 61–80 (⚡ Advanced)</button>
+            <button class="tier-tab-btn" data-tier="5">Tier 5: Lvl 81–100 (👑 Grandmaster)</button>
+          </div>
+
+          <!-- 20 Level Cards for Selected Tier -->
+          <div class="levels-grid" id="subject-levels-container">
+            <!-- Dynamically populated level cards -->
+          </div>
+        </div>
+
+        <div class="hub-columns">
+          <!-- Left Column: Custom Quiz Launch & Settings -->
+          <div class="hub-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h3>Custom Quiz Mode</h3>
+              <span class="subject-badge-pill" id="subject-pool-badge">🔄 No-Repeat Mode Active</span>
+            </div>
+
+            <!-- Curriculum Bank Progress Meter -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 1rem; margin-top: 0.25rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem;">
+                <span id="subject-pool-cycle-text">Curriculum Cycle #1</span>
+                <span id="subject-pool-count-text" style="color: var(--secondary);">0 / 35 Questions Completed</span>
+              </div>
+              <div class="level-bar-bg" style="height: 8px;">
+                <div class="level-bar-fill" id="subject-pool-bar" style="width: 0%; background: linear-gradient(90deg, var(--secondary), var(--accent-xp));"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted);">
+                <span>Questions never repeat until entire bank is solved!</span>
+                <button id="subject-pool-reset-btn" style="color: var(--primary); font-weight: 700; font-size: 0.75rem; text-decoration: underline;" title="Reset this cycle and start fresh">Reset Cycle</button>
+              </div>
+            </div>
+            
+            <div class="quiz-config-group">
+              <label class="quiz-config-label">Question Count</label>
+              <div class="segmented-pill-selector" id="quiz-count-selector">
+                <button class="seg-btn" data-count="5">5 Qs</button>
+                <button class="seg-btn" data-count="10">10 Qs</button>
+                <button class="seg-btn active" data-count="15">15 Qs</button>
+                <button class="seg-btn" data-count="25">25 Qs</button>
+              </div>
+            </div>
+
+            <div class="quiz-config-group">
+              <label class="quiz-config-label">Pace / Timer Mode</label>
+              <div class="segmented-pill-selector" id="quiz-timer-selector">
+                <button class="seg-btn active" data-timer="relaxed">🌱 Relaxed (No Timer)</button>
+                <button class="seg-btn" data-timer="timed">⏱️ 20s / Question</button>
+                <button class="seg-btn" data-timer="speed">⚡ Speed Run (10s)</button>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 0.75rem; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-lg" id="subject-start-quiz-btn" style="flex: 1; min-width: 180px;">
+                <span>Start Custom Quiz</span>
+                <span>🚀</span>
+              </button>
+              <button class="btn btn-secondary btn-lg" id="subject-study-mode-btn" style="flex: 1; min-width: 180px;">
+                <span>📖 Study Flashcards</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Rules & Tips -->
+          <div class="hub-card">
+            <h3>Rules & Rewards</h3>
+            <ul class="rules-list">
+              <li><span class="bullet">⭐</span> Earn <strong>1 to 3 Stars</strong> on every level you conquer</li>
+              <li><span class="bullet">⚡</span> Earn <strong>+10 XP</strong> for every correct answer</li>
+              <li><span class="bullet">🔓</span> Score 50%+ on any level to unlock the next level!</li>
+              <li><span class="bullet">🔥</span> Keep a 3+ day streak for <strong>+20 XP Streak Bonus</strong></li>
+              <li><span class="bullet">🏆</span> Score 80%+ across all levels to become a Grand Scholar!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Subject History Table -->
+        <div class="hub-card" style="margin-top: 1.5rem;">
+          <h3>Past Attempts in this Subject</h3>
+          <div class="history-table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>XP Earned</th>
+                  <th>Time Taken</th>
+                </tr>
+              </thead>
+              <tbody id="subject-history-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ACTIVE QUIZ SCREEN -->
+      <section class="screen-view" id="screen-quiz">
+        <div class="quiz-view-container">
+          
+          <!-- Top progress and timer bar -->
+          <div class="quiz-top-bar">
+            <button class="btn btn-secondary btn-sm" id="quiz-quit-btn" title="Leave Quiz">
+              <span>✕ Quit</span>
+            </button>
+
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+            </div>
+
+            <div class="quiz-timer-chip" id="quiz-timer-badge">
+              <span>⏱️</span>
+              <span id="quiz-timer-text">--:--</span>
+            </div>
+          </div>
+
+          <!-- Lifelines and TTS Bar -->
+          <div class="lifeline-bar">
+            <div class="lifelines-group">
+              <button class="lifeline-btn" id="lifeline-5050" title="Remove 2 wrong options">
+                <span>🪄</span> 50:50 Lifeline
+              </button>
+              <button class="lifeline-btn" id="lifeline-skip" title="Skip this question without penalty">
+                <span>⏭️</span> Skip Question
+              </button>
+            </div>
+
+            <button class="tts-speaker-btn" id="quiz-tts-btn" title="Read Question Aloud">
+              <span>🗣️</span>
+              <span id="tts-btn-label">Read Aloud</span>
+            </button>
+          </div>
+
+          <!-- Question Box -->
+          <div class="question-card">
+            <div class="question-meta-row">
+              <span class="question-num-tag" id="quiz-question-counter">Question 1 of 15</span>
+              <span id="quiz-subject-tag" style="font-weight: 700; color: var(--text-secondary);">Mathematics</span>
+            </div>
+            <div class="question-text" id="quiz-question-text">
+              Loading question...
+            </div>
+          </div>
+
+          <!-- 4 Options Grid -->
+          <div class="options-grid" id="quiz-options-container">
+            <!-- 4 Option Buttons dynamically populated -->
+          </div>
+
+          <!-- Question Feedback & Next button -->
+          <div class="quiz-feedback-box" id="quiz-feedback-box" style="display: none;">
+            <div id="quiz-feedback-text" style="font-weight: 700; font-size: 1.05rem;">
+              Correct!
+            </div>
+            <button class="btn btn-primary" id="quiz-next-btn">
+              <span id="quiz-next-btn-text">Next Question</span>
+              <span>➔</span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. RESULT SCREEN -->
+      <section class="screen-view" id="screen-result">
+        <div class="result-container">
+          
+          <div class="result-header-card">
+            <div class="score-circle-container">
+              <svg class="score-circle-svg" viewBox="0 0 160 160">
+                <circle class="score-circle-bg" cx="80" cy="80" r="66"></circle>
+                <circle class="score-circle-prog" id="result-score-prog-circle" cx="80" cy="80" r="66" stroke-dasharray="414.69" stroke-dashoffset="414.69"></circle>
+              </svg>
+              <div class="score-circle-text">
+                <div class="score-circle-pct" id="result-score-pct">0%</div>
+                <div class="score-circle-raw" id="result-score-raw">0 / 0</div>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="result-feedback-title" id="result-title">Outstanding Job!</h2>
+              <p id="result-subtitle" style="color: var(--text-secondary); margin-top: 0.35rem;">You have demonstrated great mastery.</p>
+            </div>
+
+            <div class="result-xp-chip" id="result-xp-display">
+              <span>⚡</span>
+              <span id="result-xp-val">+150 XP Earned</span>
+            </div>
+
+            <!-- Stats metric row -->
+            <div class="result-stats-row">
+              <div class="result-stat-card">
+                <div class="val" id="result-stat-correct" style="color: var(--correct);">0</div>
+                <div class="lbl">Correct</div>
+              </div>
+              <div class="result-stat-card">
+                <div class="val" id="result-stat-wrong" style="color: var(--wrong);">0</div>
+                <div class="lbl">Wrong</div>
+              </div>
+              <div class="result-stat-card">
+                <div class="val" id="result-stat-time">0s</div>
+                <div class="lbl">Duration</div>
+              </div>
+              <div class="result-stat-card">
+                <div class="val" id="result-stat-streak" style="color: var(--accent-streak);">0</div>
+                <div class="lbl">Streak</div>
+              </div>
+            </div>
+
+            <!-- Level Journey Completion Banner (Active if played in level mode) -->
+            <div id="result-level-banner" style="display: none; width: 100%; background: linear-gradient(135deg, rgba(108, 92, 231, 0.25), rgba(0, 184, 148, 0.2)); border: 1.5px solid var(--secondary); border-radius: var(--radius-lg); padding: 1.25rem; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="font-size: 2.5rem;" id="result-level-badge-icon">🌱</div>
+                <div style="text-align: left;">
+                  <div style="font-size: 1.2rem; font-weight: 800;" id="result-level-title-text">Level 1: Foundations Complete!</div>
+                  <div style="color: var(--accent-gold); font-size: 1.3rem;" id="result-level-stars-display">⭐⭐⭐</div>
+                </div>
+              </div>
+              <div id="result-level-unlock-note" style="font-weight: 700; color: var(--secondary); font-size: 0.95rem;">
+                🔓 Level 2 Unlocked!
+              </div>
+            </div>
+
+            <!-- Question Pool Cycle Status on Result Screen -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 0.9rem 1.25rem; width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 1.2rem;">🔄</span>
+                <span id="result-pool-status-text" style="font-size: 0.9rem; font-weight: 700;">Curriculum Progress: 15 / 35 Questions Mastered</span>
+              </div>
+              <span class="subject-badge-pill" id="result-pool-remaining-pill">20 New Questions Remaining</span>
+            </div>
+
+            <!-- Unlocked Badges celebration banner if any -->
+            <div class="unlocked-badges-banner" id="result-new-badges-box" style="display: none;">
+              <span style="font-size: 2rem;">🏆</span>
+              <div style="text-align: left;">
+                <div style="font-weight: 800; color: var(--accent-gold);">New Badge Unlocked!</div>
+                <div id="result-new-badges-names" style="font-size: 0.9rem; color: var(--text-primary);">Math Master</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="result-actions-row">
+            <!-- Continue to Next Level / Next Set (Prominent primary CTA) -->
+            <button class="btn btn-primary btn-lg" id="result-next-level-btn" style="display: none; box-shadow: 0 4px 20px rgba(0, 184, 148, 0.4); background: linear-gradient(135deg, var(--secondary), var(--primary));">
+              <span id="result-next-level-btn-text">Continue to Level 2 (Next Set)</span>
+              <span>➔</span>
+            </button>
+            <button class="btn btn-primary btn-lg" id="result-next-set-btn" style="box-shadow: 0 4px 20px rgba(108, 92, 231, 0.4);">
+              <span>Next Set of Questions</span>
+              <span>➔</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="result-retry-btn">
+              <span>🔄 Replay This Level / Set</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="result-cert-btn">
+              <span>📜 View Certificate</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="result-home-btn">
+              <span>🏠 Subject Hub / Levels Map</span>
+            </button>
+          </div>
+
+          <!-- Question Review Accordion -->
+          <div class="review-section">
+            <h3 style="margin-bottom: 1rem;">Detailed Question Review</h3>
+            <div id="result-review-container">
+              <!-- Dynamically populated review cards -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. STUDY / FLASHCARD MODE SCREEN -->
+      <section class="screen-view" id="screen-study">
+        <div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+          <button class="btn btn-secondary btn-sm" id="study-back-btn">
+            <span>← Back to Subject</span>
+          </button>
+          <span id="study-card-counter" style="font-weight: 700; color: var(--text-secondary);">Card 1 of 35</span>
+        </div>
+
+        <div class="flashcard-wrapper">
+          <div class="flashcard" id="flashcard-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <span style="font-size: 0.85rem; font-weight: 800; color: var(--secondary); text-transform: uppercase;" id="study-subject-tag">Mathematics</span>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Click Card to Flip 🔄</span>
+              </div>
+              <div style="font-size: 1.5rem; font-weight: 700; line-height: 1.4;" id="study-card-question">
+                Question here...
+              </div>
+            </div>
+
+            <div id="study-answer-box" style="margin-top: 1.5rem; padding: 1.25rem; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-glass); display: none;">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--correct); text-transform: uppercase; margin-bottom: 0.35rem;">Correct Answer:</div>
+              <div style="font-size: 1.25rem; font-weight: 800;" id="study-card-answer">Answer here</div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border-glass);">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Practice Mode</span>
+              <button class="tts-speaker-btn" id="study-tts-btn">
+                <span>🗣️ Read Card</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Controls -->
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
+          <button class="btn btn-secondary" id="study-prev-btn">
+            <span>← Previous</span>
+          </button>
+          <button class="btn btn-primary" id="study-flip-btn">
+            <span>Reveal Answer 👁️</span>
+          </button>
+          <button class="btn btn-secondary" id="study-next-btn">
+            <span>Next Card →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 7. PROGRESS & BADGES SCREEN -->
+      <section class="screen-view" id="screen-progress">
+        <div style="margin-bottom: 1rem;">
+          <button class="btn btn-secondary btn-sm" id="progress-back-btn">
+            <span>← Back to Dashboard</span>
+          </button>
+        </div>
+
+        <div class="progress-view-container">
+          
+          <!-- Student Stats Overview Card -->
+          <div class="hub-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+              <div style="display: flex; align-items: center; gap: 1.25rem;">
+                <div style="font-size: 3.5rem; width: 80px; height: 80px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--math-c1), var(--math-c2)); display: flex; align-items: center; justify-content: center;" id="prog-avatar-big">🎓</div>
+                <div>
+                  <h2 id="prog-student-name">Student Name</h2>
+                  <p style="color: var(--secondary); font-weight: 700;" id="prog-student-level">Level 1: Novice</p>
+                  <p style="color: var(--text-muted); font-size: 0.85rem;" id="prog-total-stats">0 Lifetime Quizzes • 0% Accuracy</p>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 0.75rem;">
+                <button class="btn btn-secondary btn-sm" id="backup-export-btn">
+                  <span>📥 Export Backup</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" id="backup-import-btn">
+                  <span>📤 Import Backup</span>
+                </button>
+                <input type="file" id="backup-file-input" accept=".json" style="display: none;">
+              </div>
+            </div>
+          </div>
+
+          <!-- Subject Mastery Grid -->
+          <div>
+            <h3 style="margin-bottom: 1rem;">Subject Mastery</h3>
+            <div class="subjects-grid" id="prog-subject-mastery-grid">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Badges & Achievements Grid -->
+          <div>
+            <div class="section-title-row">
+              <h3>Achievements & Badges</h3>
+              <span style="color: var(--accent-gold); font-weight: 700;" id="prog-badge-count">0 / 14 Unlocked</span>
+            </div>
+            <div class="badges-grid" id="prog-badges-grid">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Complete History Log Table -->
+          <div class="hub-card">
+            <h3>Recent Quiz History</h3>
+            <div class="history-table-container">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Accuracy</th>
+                    <th>XP Earned</th>
+                  </tr>
+                </thead>
+                <tbody id="prog-history-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Modals -->
+
+    <!-- Authentication & Account Modal -->
+    <div class="modal-overlay" id="auth-modal">
+      <div class="modal-content" style="max-width: 520px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+          <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <div style="width: 36px; height: 36px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🎓</div>
+            <h3 style="font-size: 1.35rem;">Student Account</h3>
+          </div>
+          <button class="icon-btn" id="auth-modal-close">✕</button>
+        </div>
+
+        <!-- Auth Tabs (Sign In / Create Account) -->
+        <div class="segmented-pill-selector" id="auth-tabs" style="margin-bottom: 1.5rem;">
+          <button class="seg-btn active" id="auth-tab-login" data-tab="login">Sign In</button>
+          <button class="seg-btn" id="auth-tab-register" data-tab="register">Create Account</button>
+        </div>
+
+        <!-- Form: Sign In -->
+        <div id="auth-form-login">
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Sign in to save your XP, streaks, unlocked badges, and quiz history.
+          </p>
+
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-secondary);">Username / Student ID</label>
+            <input type="text" id="login-username-input" style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-card); border: 1px solid var(--border-glass-bright); border-radius: var(--radius-md); color: #FFFFFF; font-size: 1rem;" placeholder="e.g. aarav24">
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-secondary);">Security PIN / Password <span style="font-weight: 400; font-size: 0.78rem; opacity: 0.7;">(optional)</span></label>
+            <input type="password" id="login-pin-input" style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-card); border: 1px solid var(--border-glass-bright); border-radius: var(--radius-md); color: #FFFFFF; font-size: 1rem;" placeholder="4-digit PIN or password">
+          </div>
+
+          <button class="btn btn-primary btn-lg" id="login-submit-btn" style="width: 100%;">
+            <span>Sign In to RuralLearn</span> ➔
+          </button>
+
+          <!-- Saved Accounts Quick Switcher on Device -->
+          <div id="quick-accounts-section" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-glass);">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.75rem;">
+              Saved Students on this Device
+            </div>
+            <div id="quick-accounts-list" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 160px; overflow-y: auto;">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Form: Create Account / Sign Up -->
+        <div id="auth-form-register" style="display: none;">
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Create your permanent learner profile to start tracking your knowledge journey.
+          </p>
+
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-secondary);">Full Name</label>
+            <input type="text" id="reg-name-input" style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-card); border: 1px solid var(--border-glass-bright); border-radius: var(--radius-md); color: #FFFFFF; font-size: 1rem;" placeholder="e.g. Aarav Sharma">
+          </div>
+
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-secondary);">Username / Student ID</label>
+            <input type="text" id="reg-username-input" style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-card); border: 1px solid var(--border-glass-bright); border-radius: var(--radius-md); color: #FFFFFF; font-size: 1rem;" placeholder="e.g. aarav24">
+          </div>
+
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-secondary);">Create Security PIN / Password <span style="font-weight: 400; font-size: 0.78rem; opacity: 0.7;">(optional)</span></label>
+            <input type="password" id="reg-pin-input" style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-card); border: 1px solid var(--border-glass-bright); border-radius: var(--radius-md); color: #FFFFFF; font-size: 1rem;" placeholder="e.g. 1234">
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-secondary);">Choose Avatar</label>
+            <div class="avatar-grid" id="reg-avatar-picker">
+              <button class="avatar-option-btn selected" data-avatar="🎓">🎓</button>
+              <button class="avatar-option-btn" data-avatar="🚀">🚀</button>
+              <button class="avatar-option-btn" data-avatar="🌟">🌟</button>
+              <button class="avatar-option-btn" data-avatar="🦁">🦁</button>
+              <button class="avatar-option-btn" data-avatar="🦉">🦉</button>
+              <button class="avatar-option-btn" data-avatar="🦊">🦊</button>
+              <button class="avatar-option-btn" data-avatar="⚡">⚡</button>
+              <button class="avatar-option-btn" data-avatar="🍀">🍀</button>
+              <button class="avatar-option-btn" data-avatar="💡">💡</button>
+              <button class="avatar-option-btn" data-avatar="🎨">🎨</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg" id="reg-submit-btn" style="width: 100%;">
+            <span>Create Student Profile</span> 🚀
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Profile & Avatar Edit Modal -->
+    <div class="modal-overlay" id="profile-modal">
+      <div class="modal-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <h3>Student Profile</h3>
+          <span class="subject-badge-pill" id="profile-modal-user-tag">Account: Guest</span>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">Personalize your name and avatar for badges & certificates.</p>
+
+        <div style="margin-bottom: 1.25rem;">
+          <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-secondary);">Student Name</label>
+          <input type="text" id="modal-name-input" style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-card); border: 1px solid var(--border-glass-bright); border-radius: var(--radius-md); color: #FFFFFF; font-size: 1rem;" placeholder="Your Name">
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-secondary);">Choose Avatar</label>
+          <div class="avatar-grid" id="modal-avatar-picker">
+            <button class="avatar-option-btn" data-avatar="🎓">🎓</button>
+            <button class="avatar-option-btn" data-avatar="🚀">🚀</button>
+            <button class="avatar-option-btn" data-avatar="🌟">🌟</button>
+            <button class="avatar-option-btn" data-avatar="🦁">🦁</button>
+            <button class="avatar-option-btn" data-avatar="🦉">🦉</button>
+            <button class="avatar-option-btn" data-avatar="🦊">🦊</button>
+            <button class="avatar-option-btn" data-avatar="⚡">⚡</button>
+            <button class="avatar-option-btn" data-avatar="🍀">🍀</button>
+            <button class="avatar-option-btn" data-avatar="💡">💡</button>
+            <button class="avatar-option-btn" data-avatar="🎨">🎨</button>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: space-between; align-items: center; margin-top: 1.5rem; flex-wrap: wrap;">
+          <button class="btn btn-secondary btn-sm" id="modal-signout-btn" style="color: var(--wrong);">
+            <span>🚪 Switch User / Sign Out</span>
+          </button>
+          <div style="display: flex; gap: 0.75rem;">
+            <button class="btn btn-secondary" id="modal-profile-cancel">Cancel</button>
+            <button class="btn btn-primary" id="modal-profile-save">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div class="modal-overlay" id="certificate-modal">
+      <div class="modal-content" style="max-width: 860px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h3>📜 Certificate of Excellence</h3>
+          <button class="icon-btn" id="cert-modal-close">✕</button>
+        </div>
+
+        <div class="cert-preview-wrapper" style="text-align: center; margin-bottom: 1.5rem;">
+          <img id="cert-preview-img" alt="Certificate Preview" style="width: 100%; max-height: 520px; object-fit: contain; border-radius: var(--radius-md);">
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+          <button class="btn btn-primary" id="cert-download-btn">
+            <span>📥 Download Certificate (PNG)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data/questions.js"></script>
+  <script src="js/data/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/certificate.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(err => {
+          console.log('Service Worker registration optional:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
